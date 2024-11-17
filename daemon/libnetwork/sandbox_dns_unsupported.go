@@ -1,4 +1,4 @@
-//go:build windows
+//go:build !linux
 
 package libnetwork
 
@@ -18,6 +18,14 @@ func (sb *Sandbox) restoreHostsPath() {}
 func (sb *Sandbox) restoreResolvConfPath() {}
 
 func (sb *Sandbox) addHostsEntries(_ context.Context, ifaceIP []netip.Addr) error {
+	return nil
+}
+
+func (sb *Sandbox) AddHostsEntry(ctx context.Context, name, ip string) error {
+	return nil
+}
+
+func (sb *Sandbox) UpdateHostsEntry(regexp, ip string) error {
 	return nil
 }
 
